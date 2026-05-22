@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail úkolu</title>
+</head>
+<body>
+    <h1>Upravit úkol</h1>
+    <hr>
+    <div id="detail">
+        <%- include('./_detail.html') %>
+    </div>
+    <br>
+    <form action="/delete-todo/<%= todo.id %>" method="POST">
+        <button type="submit" style="color: red;">Smazat tento úkol</button>
+    </form>
+    <hr>
+    <a href="/">Zpět na seznam</a>
+    <script>
+        const ws = new WebSocket('ws://localhost:8080/ws');
+        const currentTodoId = <%= todo.id %>;
+
+        ws.addEventListener('message', function (event) {
+            const json = JSON.parse(event.data);
+            if (json.type === 'todo_detail' && json.todoId === currentTodoId) {
+                document.getElementById('detail').innerHTML = json.html;
+            };
+            if (json.type === 'todo_deleted' && json.todoId === currentTodoId) {
+                document.body.innerHTML = '<h1>Tento úkol byl odstraněn.</h1><a href="/">Zpět na hlavní stránku</a>';
+            };
+        });
+    </script>
+</body>
+</html>

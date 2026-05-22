@@ -1,0 +1,23 @@
+{
+  "name": "node2026",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "test": "ava"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "@hono/node-ws": "^1.3.0",
+    "@libsql/client": "^0.17.2",
+    "ava": "^7.0.0",
+    "drizzle-kit": "^0.31.10",
+    "drizzle-orm": "^0.45.2",
+    "ejs": "^5.0.1",
+    "hono": "^4.12.8"
+  }
+}

@@ -1,0 +1,44 @@
+<h3>Veřejné úkoly (Splněné):</h3>
+<ul>
+    <% publicTodos.forEach(todo=> { if (todo.done){%>
+        <li>
+            <a href="/todo/<%= todo.id %>">
+                <%= todo.title %>
+            </a><small> (Priorita: <%= todo.priority %>)</small>
+        </li>
+        <% }}) %>
+</ul>
+<h3>Veřejné úkoly (Nesplněné):</h3>
+<ul>
+    <% publicTodos.forEach(todo=> { if (!todo.done){%>
+        <li>
+            <a href="/todo/<%= todo.id %>">
+                <%= todo.title %>
+            </a><small> (Priorita: <%= todo.priority %>)</small>
+        </li>
+        <% }}) %>
+</ul>
+
+<% if (user) { %>
+    <hr>
+    <h3>Moje úkoly (Splněné):</h3>
+    <ul>
+        <% userTodos.forEach(todo=> { if (todo.done){%>
+            <li>
+                <a href="/todo/<%= todo.id %>">
+                    <%= todo.title %>
+                </a><small> (Priorita: <%= todo.priority %>)</small>
+            </li>
+            <% }}) %>
+    </ul>
+    <h3>Moje úkoly (Nesplněné):</h3>
+    <ul>
+        <% userTodos.forEach(todo=> { if (!todo.done){%>
+            <li>
+                <a href="/todo/<%= todo.id %>">
+                    <%= todo.title %>
+                </a><small> (Priorita: <%= todo.priority %>)</small>
+            </li>
+            <% }}) %>
+    </ul>
+<% } %>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ToDo aplikace</title>
+</head>
+
+<body>
+    <h1>Moje úkoly</h1>
+    
+    <% if (user) { %>
+        <div>Přihlášen: <strong><%= user.email %></strong></div>
+        <a href="/logout">Odhlásit se</a>
+        <hr>
+    <% } else { %>
+        <a href="/login">Přihlásit se</a> | <a href="/register">Registrovat se</a>
+        <hr>
+    <% } %>
+
+    <form action="/add-todo" method="POST">
+        <input type="text" name="title" placeholder="Co je potřeba udělat?" required>
+        <button type="submit">Přidat úkol</button>
+    </form>
+
+    <div id="todos">
+        <%- include('./_todos.html') %>
+    </div>
+    <script>
+        const ws = new WebSocket('ws://localhost:8080/ws');
+        ws.addEventListener('message', function (event) {
+            const json = JSON.parse(event.data);
+            if (json.type === 'todos') {
+            document.getElementById('todos').innerHTML = json.html;
+            };
+        });
+    </script>
+</body>
+</html>
